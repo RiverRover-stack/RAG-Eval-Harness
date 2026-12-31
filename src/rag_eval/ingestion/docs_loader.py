@@ -1,6 +1,6 @@
 """
-Load and normalize the FastAPI documentation pages (data/raw/docs +
-data/raw/docs_src) into clean markdown text suitable for chunking/embedding.
+Load and normalize the FastAPI documentation pages (data/corpus/docs +
+data/corpus/docs_src) into clean markdown text suitable for chunking/embedding.
 
 The FastAPI docs are written for mkdocs-material plus a few custom
 extensions that don't render as plain markdown, so each is normalized away

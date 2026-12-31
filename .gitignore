@@ -28,6 +28,7 @@ docs/ARCHITECTURE.md
 docs/DECISIONS.md
 docs/EXPERIMENTS.md
 docs/AI Project Documentation Strategy & Workflow.md
+docs/archive/AI Project Documentation Strategy & Workflow.md
 
 # Claude Code's own local subagent memory -- not project source.
 .claude/agent-memory/

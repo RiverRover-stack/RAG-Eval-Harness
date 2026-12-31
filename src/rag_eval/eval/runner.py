@@ -35,13 +35,13 @@ from rag_eval.eval.retrieval_metrics import (
 from rag_eval.runs.manifest import DEFAULT_RUNS_ROOT, RunManifest, new_run, write_manifest
 
 
-class Candidate(TypedDict):
+class RetrievedRow(TypedDict):
     chunk_id: str
     url: str
     score: float
 
 
-RetrieveFn = Callable[[str, RunConfig, "set[str]"], list[Candidate]]
+RetrieveFn = Callable[[str, RunConfig, "set[str]"], list[RetrievedRow]]
 
 
 def _check_supported(cfg: RunConfig) -> None:
@@ -82,17 +82,18 @@ def _default_retrieve_fn(cfg: RunConfig) -> RetrieveFn:
 
     pipeline = RetrievalPipeline.from_config(cfg)
 
-    def retrieve(question: str, run_cfg: RunConfig, deny_ids: set[str]) -> list[Candidate]:
+    def retrieve(question: str, run_cfg: RunConfig, deny_ids: set[str]) -> list[RetrievedRow]:
         result = pipeline.retrieve(question, k=run_cfg.retrieval.candidates_k, deny_ids=deny_ids)
         return [
-            Candidate(chunk_id=c.chunk_id, url=c.url, score=c.final_score) for c in result.candidates
+            RetrievedRow(chunk_id=c.chunk_id, url=c.url, score=c.final_score)
+            for c in result.candidates
         ]
 
     return retrieve
 
 
 def _score_item(
-    item: EvalItem, candidates: list[Candidate], k_values: Sequence[int]
+    item: EvalItem, candidates: list[RetrievedRow], k_values: Sequence[int]
 ) -> dict[str, float]:
     retrieved_ids = [c["chunk_id"] for c in candidates]
     gold = set(item.gold_chunk_ids)
