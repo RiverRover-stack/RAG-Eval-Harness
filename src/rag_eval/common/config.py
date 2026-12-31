@@ -23,11 +23,6 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     ollama_embed_model: str = "nomic-embed-text"
 
-    # Eval (legacy single-file discussions set; superseded by the per-dataset
-    # files under data/eval_sets/ built via eval/synth_eval_set.py, but
-    # eval/build_eval_set.py still targets this path)
-    eval_set_path: str = "./data/eval_sets/fastapi_discussions_eval.jsonl"
-
     # API keys only -- *which* provider/model to use for generation or
     # judging is decided entirely by RunConfig (configs/*.yaml:
     # generation.llm, eval.judge -- see the role table in configs/_base.yaml).
@@ -35,7 +30,6 @@ class Settings(BaseSettings):
     # can, so it never does.
     groq_api_key: str = ""
     gemini_api_key: str = ""
-    literouter_api_key: str = ""
 
     # HTTP request timeout for the Ollama provider -- the serving path, and
     # (when eval.judge.provider is "ollama") the judge.

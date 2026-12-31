@@ -9,8 +9,8 @@ any answer.** Retrieval quality is scored with a judge-free eval (recall,
 MRR, nDCG, with confidence intervals) — an LLM judge only grades the
 generated *answers*, as a secondary signal.
 
-`docs/plan.md` tracks the phased build in detail. This README is the
-short version.
+`docs/archive/plan.md` tracks the phased build in detail. This README is the
+short version; `STATUS.md` tracks current state.
 
 ## Why this exists
 
@@ -106,7 +106,7 @@ uv run rag-eval eval judge <run_id>              # grade a run's generated answe
 uv run rag-eval eval rubric <run_id>             # + structured 1-5 rubric judge
 uv run rag-eval leaderboard                      # compare runs
 ```
-`rag-eval --help` lists every command. See `docs/phase8-judge-depth.md` for
+`rag-eval --help` lists every command. See `docs/archive/phase8-judge-depth.md` for
 the judge/rubric workflow in full.
 
 ## Methodology, briefly
@@ -128,9 +128,20 @@ the judge/rubric workflow in full.
 ```bash
 make lint && make type && make test
 ```
-335 tests, fully offline (deterministic fake embedder, no live LLM/ONNX
+354 tests, fully offline (deterministic fake embedder, no live LLM/ONNX
 calls). CI also rebuilds the index from the committed snapshot and checks
 retrieval metrics against the pinned baseline.
+
+## Frontend
+
+A Next.js 15 + React 19 + Tailwind CSS 4 static-export console lives in
+`frontend/` with live SSE streaming, inline citations, and an evaluation
+panel (`Dense`, `Rerank 8`, `Answer` stages). The Docker build compiles it
+and serves it from FastAPI at `/`. For local dev:
+
+```bash
+cd frontend && npm install && npm run dev
+```
 
 ## Deployment
 
@@ -145,7 +156,6 @@ green `main` (`render.yaml`).
 - `discussions_v2` is small (n=7–16); a real-question signal, not a gate.
 - The Phase 8 generator A/B (does a better LLM measurably help?) is built
   but hasn't been run live yet.
-- No frontend yet — everything is CLI + API.
 
 ## License
 
